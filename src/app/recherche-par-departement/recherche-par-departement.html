@@ -1,0 +1,47 @@
+<div class="container">
+  <div class="col-sm-4 col-md-4 col-lg-4 mb-4">
+    <label for="departement">Département :</label>
+    <select [(ngModel)]="idDep" (change)="onchange()" class="form-control form-control-lg">
+      <option [ngValue]="0">-- Sélectionnez un département --</option>
+      <option *ngFor="let dep of departements" [ngValue]="dep.idDep">{{ dep.nomDep }}</option>
+    </select>
+  </div>
+
+  <!-- Affiche la liste seulement si un département est sélectionné -->
+  <div *ngIf="idDep && idDep !== 0" class="card shadow mb-4">
+    <div class="card-body">
+      <table class="table table-striped" *ngIf="etudiants.length > 0; else noEtudiant">
+        <thead>
+          <tr>
+            <th>N°</th>
+            <th>Id</th>
+            <th>Nom</th>
+            <th>Prénom</th>
+            <th>Classe</th>
+            <th>Date de naissance</th>
+            <th>Département</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let etudiant of etudiants; let i = index">
+            <td>{{ i + 1 }}</td>
+            <td>{{ etudiant.idEtudiant }}</td>
+            <td>{{ etudiant.nomEtudiant }}</td>
+            <td>{{ etudiant.prenomEtudiant }}</td>
+            <td>{{ etudiant.classe }}</td>
+            <td>{{ etudiant.dateNaissance | date:'dd/MM/yyyy' }}</td>
+            <td>{{ etudiant.departement?.nomDep }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <ng-template #noEtudiant>
+        <h4>Aucun étudiant trouvé pour ce département !</h4>
+      </ng-template>
+
+      <div *ngIf="etudiants.length > 0" class="mt-3">
+        <h5>Nombre : {{ etudiants.length }}</h5>
+      </div>
+    </div>
+  </div>
+</div>

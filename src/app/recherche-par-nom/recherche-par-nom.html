@@ -1,0 +1,35 @@
+<div class="container">
+  <div class="form-group mt-2 mb-2">
+    <label>Nom étudiant :</label>
+    <input type="text" [(ngModel)]="searchTerm" class="form-control" placeholder="Tapez un nom">
+  </div>
+
+  <table *ngIf="(allEtudiants | searchFilter: searchTerm).length > 0" class="table table-striped">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Id</th>
+        <th>Nom</th>
+        <th>Prénom</th>
+        <th>Classe</th>
+        <th>Date de naissance</th>
+        <th>Département</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let etudiant of allEtudiants | searchFilter: searchTerm; let i = index">
+        <td>{{i + 1}}</td>
+        <td>{{etudiant.idEtudiant}}</td>
+        <td>{{etudiant.nomEtudiant}}</td>
+        <td>{{etudiant.prenomEtudiant}}</td>
+        <td>{{etudiant.classe}}</td>
+        <td>{{etudiant.dateNaissance | date:'dd/MM/yyyy'}}</td>
+        <td>{{etudiant.departement?.nomDep}}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h4 *ngIf="(allEtudiants | searchFilter: searchTerm).length === 0 && searchTerm">
+    Aucun étudiant trouvé !
+  </h4>
+</div>

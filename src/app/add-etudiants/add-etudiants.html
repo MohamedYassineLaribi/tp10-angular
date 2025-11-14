@@ -1,0 +1,72 @@
+<div class="container">
+  <h2>Ajouter un Etudiant :</h2>
+
+  <form [formGroup]="etudiantForm" (ngSubmit)="addEtudiant()">
+
+    <!-- Nom -->
+    <div class="mb-2">
+      <label>Nom :</label>
+      <input type="text" formControlName="nomEtudiant" class="form-control">
+      <div *ngIf="f['nomEtudiant'].touched && f['nomEtudiant'].invalid" class="text-danger">
+        <small *ngIf="f['nomEtudiant'].errors?.['required']">Le nom est obligatoire</small>
+        <small *ngIf="f['nomEtudiant'].errors?.['minlength']">Au moins 3 caractères</small>
+      </div>
+    </div>
+
+    <!-- Prénom -->
+    <div class="mb-2">
+      <label>Prénom :</label>
+      <input type="text" formControlName="prenomEtudiant" class="form-control">
+      <div *ngIf="f['prenomEtudiant'].touched && f['prenomEtudiant'].invalid" class="text-danger">
+        <small *ngIf="f['prenomEtudiant'].errors?.['required']">Le prénom est obligatoire</small>
+        <small *ngIf="f['prenomEtudiant'].errors?.['minlength']">Au moins 3 caractères</small>
+      </div>
+    </div>
+
+    <!-- Classe -->
+    <div class="mb-2">
+      <label>Classe :</label>
+      <input type="text" formControlName="classe" class="form-control">
+      <div *ngIf="f['classe'].touched && f['classe'].invalid" class="text-danger">
+        <small>La classe est obligatoire</small>
+      </div>
+    </div>
+
+    <!-- Date de naissance -->
+    <div class="mb-2">
+      <label>Date de naissance :</label>
+      <input type="date" formControlName="dateNaissance" class="form-control">
+      <div *ngIf="f['dateNaissance'].touched && f['dateNaissance'].invalid" class="text-danger">
+        <small>La date de naissance est obligatoire</small>
+      </div>
+    </div>
+
+    <!-- Département -->
+    <div class="mb-2">
+      <label>Département :</label>
+      <select formControlName="departement" class="form-control">
+        <option [ngValue]="null">-- Sélectionnez --</option>
+        <option *ngFor="let d of departements" [ngValue]="d">{{ d.nomDep }}</option>
+      </select>
+      <div *ngIf="f['departement'].touched && f['departement'].invalid" class="text-danger">
+        <small>Le département est obligatoire</small>
+      </div>
+    </div>
+
+    <!-- Email -->
+    <div class="mb-2">
+      <label>Email :</label>
+      <input type="email" formControlName="email" class="form-control">
+      <div *ngIf="f['email'].touched && f['email'].invalid" class="text-danger">
+        <small *ngIf="f['email'].errors?.['required']">L'email est obligatoire</small>
+        <small *ngIf="f['email'].errors?.['email']">Format d'email invalide</small>
+      </div>
+    </div>
+
+    <!-- Bouton -->
+    <button type="submit" class="btn btn-success" [disabled]="etudiantForm.invalid">
+      Ajouter
+    </button>
+
+  </form>
+</div>

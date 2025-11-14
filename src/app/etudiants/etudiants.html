@@ -1,0 +1,45 @@
+<div class="container">
+<div class="card shadow mb-4">
+<div class="card-body">
+<table class="table table-striped" >
+@if (etudiants.length != 0) {
+<thead>
+<tr>
+<th>Liste des Etudiants</th>
+</tr>
+</thead>
+<tr> <th>N°</th><th>Id</th><th>Nom</th> <th>Prenom</th> <th>classe</th><th>dateNaissance</th> <th>Departement</th><th>email</th></tr>
+}
+@for (etudiant of etudiants; track etudiant.idEtudiant; let i = $index;let nbr=$count;let first=$first;let last=$last)
+{
+<tbody>
+    
+<tr>
+<td>{{i + 1}}</td>
+<td>{{etudiant.idEtudiant}}</td>
+<td>{{etudiant.nomEtudiant}}</td>
+<td>{{etudiant.prenomEtudiant}}</td>
+<td>{{etudiant.classe}}</td>
+<td>{{etudiant.dateNaissance | date:'dd/MM/yyyy'}}</td>
+<td>{{etudiant.departement?.nomDep}}</td>
+<td>{{etudiant.email}}</td>
+@if(authService.isAdmin()) {
+<td><a class="btn btn-danger" (click)="supprimerEtudiant(etudiant)">Supprimer</a></td>
+<td><a class="btn btn-success" [routerLink]="['/updateEtudiant',etudiant.idEtudiant]">Modifier</a></td>
+}
+
+</tr>
+ @if (last) {
+        <h1>Nombre : {{nbr}}</h1>
+    }
+</tbody>
+
+}
+@empty {
+<h1>Aucun etudiant trouvé !</h1>
+}
+
+</table>
+</div>
+</div>
+</div>
